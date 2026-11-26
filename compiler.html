@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Programming Test Interface</title>
+</head>
+<body>
+    <h2>Programming Test Interface</h2>
+
+    <select id="language">
+        <option value="javascript">JavaScript</option>
+    </select>
+
+    <br><br>
+
+    <textarea id="code" rows="15" cols="80">
+console.log("Hello World");
+    </textarea>
+
+    <br><br>
+
+    <button onclick="runCode()">Run Code</button>
+
+    <h3>Output</h3>
+    <pre id="output"></pre>
+
+    <script src="compiler.js"></script>
+</body>
+</html>

@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Codex - Learn to Code</title>
+  <link rel="stylesheet" href="style.css"/>
+  <link rel="stylesheet" 
+    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"/>
+</head>
+<body>
+  <!-- AUTH SCREEN -->
+
+<div id="auth-screen" class="hidden">
+
+  <div class="auth-box">
+
+    <h1>Codex </h1>
+
+    <div class="auth-tabs">
+      <button id="login-tab" class="active-tab" onclick="showLogin()">
+        Login
+      </button>
+
+      <button id="signup-tab" onclick="showSignup()">
+        Sign Up
+      </button>
+    </div>
+
+    <!-- LOGIN -->
+
+    <div id="login-form">
+
+      <input type="email" id="login-email" placeholder="Email">
+
+      <input type="password" id="login-password" placeholder="Password">
+
+      <button onclick="loginUser()">Login</button>
+
+    </div>
+
+    <!-- SIGNUP -->
+
+    <div id="signup-form" class="hidden">
+
+      <input type="text" id="signup-name" placeholder="Full Name">
+
+      <input type="email" id="signup-email" placeholder="Email">
+
+      <input type="password" id="signup-password" placeholder="Password">
+
+      <button onclick="signupUser()">Create Account</button>
+
+    </div>
+
+  </div>
+
+</div>
+
+  <!-- ===== SPLASH SCREEN ===== -->
+   
+  <div id="splash">
+    <div class="splash-content">
+      <div class="logo-big">
+        <i class="fas fa-code"></i>
+        <h1>Codex</h1>
+      </div>
+      <p>Learn to code step by step</p>
+      <button onclick="openAuth()">Get Started Free</button>
+    </div>
+  </div>
+
+  <!-- ===== MAIN APP ===== -->
+  <div id="app" class="hidden">
+
+    <!-- NAV BAR -->
+<nav class="navbar">
+  <div class="nav-logo">
+    <i class="fas fa-code"></i>
+    <span>CodeLearn</span>
+  </div>
+  <div class="nav-links">
+    <button class="nav-btn active" onclick="showSection('home')">
+      <i class="fas fa-home"></i> Home
+    </button>
+    <button class="nav-btn" onclick="showSection('courses')">
+      <i class="fas fa-book"></i> Courses
+    </button>
+    <button class="nav-btn" onclick="showSection('progress')">
+      <i class="fas fa-chart-bar"></i> Progress
+    </button>
+<button class="nav-btn" onclick="showSection('turbo-c')">
+    <i class="fas fa-terminal"></i> Coding
+</button>
+    <button class="nav-btn" onclick="showSection('profile')">
+      <i class="fas fa-user"></i> Profile
+    </button>
+  </div>
+  <div class="nav-streak">
+    <i class="fas fa-fire"></i>
+    <span id="streak-count">0</span> day streak
+  </div>
+</nav>
+
+
+    <!-- ===== HOME SECTION ===== -->
+    <section id="home" class="section">
+      <div class="home-header">
+        <h2>Welcome back, <span id="username">Coder</span>! 👋</h2>
+        <p>Continue your learning journey</p>
+      </div>
+
+      <!-- XP BAR -->
+      <div class="xp-container">
+        <div class="xp-info">
+          <span><i class="fas fa-star"></i> XP: <strong id="xp-count">0</strong></span>
+          <span>Level <strong id="level-count">1</strong></span>
+        </div>
+        <div class="xp-bar">
+          <div class="xp-fill" id="xp-fill"></div>
+        </div>
+      </div>
+
+      <!-- CONTINUE LEARNING -->
+      <div class="continue-card" onclick="showSection('courses')">
+        <div class="continue-icon">
+          <i class="fab fa-html5"></i>
+        </div>
+        <div class="continue-info">
+          <h3>Continue Learning</h3>
+          <p id="continue-lesson">HTML Basics - Lesson 1</p>
+          <div class="mini-progress">
+            <div class="mini-fill" id="mini-fill"></div>
+          </div>
+        </div>
+        <i class="fas fa-chevron-right"></i>
+      </div>
+
+      <!-- DAILY GOAL -->
+      <div class="daily-goals">
+        <h3>📅 Daily Goal</h3>
+        <div class="goal-cards">
+          <div class="goal-card" id="goal1">
+            <i class="fas fa-bolt"></i>
+            <p>Complete 1 lesson</p>
+            <span id="goal1-status">0/1</span>
+          </div>
+          <div class="goal-card" id="goal2">
+            <i class="fas fa-trophy"></i>
+            <p>Earn 10 XP</p>
+            <span id="goal2-status">0/10</span>
+          </div>
+          <div class="goal-card" id="goal3">
+            <i class="fas fa-fire"></i>
+            <p>Keep streak</p>
+            <span id="goal3-status">✅</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- QUICK STATS -->
+      <div class="stats-grid">
+        <div class="stat-box">
+          <i class="fas fa-graduation-cap"></i>
+          <h4 id="lessons-done">0</h4>
+          <p>Lessons Done</p>
+        </div>
+        <div class="stat-box">
+          <i class="fas fa-star"></i>
+          <h4 id="total-xp">0</h4>
+          <p>Total XP</p>
+        </div>
+        <div class="stat-box">
+          <i class="fas fa-fire"></i>
+          <h4 id="streak-stat">0</h4>
+          <p>Day Streak</p>
+        </div>
+        <div class="stat-box">
+          <i class="fas fa-lock-open"></i>
+          <h4 id="courses-done">0</h4>
+          <p>Courses</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== COURSES SECTION ===== -->
+    <section id="courses" class="section hidden">
+      <h2>📚 Choose a Course</h2>
+      <div class="courses-grid" id="courses-grid"></div>
+    </section>
+
+    <!-- ===== LESSON VIEW ===== -->
+    <section id="lesson-view" class="section hidden">
+      <div class="lesson-header">
+        <button class="back-btn" onclick="showSection('courses')">
+          <i class="fas fa-arrow-left"></i> Back
+        </button>
+        <div class="lesson-progress-bar">
+          <div class="lesson-progress-fill" id="lesson-progress-fill"></div>
+        </div>
+        <div class="lesson-hearts">
+          <i class="fas fa-heart" id="h1"></i>
+          <i class="fas fa-heart" id="h2"></i>
+          <i class="fas fa-heart" id="h3"></i>
+        </div>
+      </div>
+
+      <!-- LESSON CONTENT -->
+      <div class="lesson-content" id="lesson-content">
+        <!-- Dynamically filled -->
+      </div>
+
+      <!-- ANSWER AREA -->
+      <div class="answer-area" id="answer-area">
+        <!-- Dynamically filled -->
+      </div>
+
+      <!-- CHECK BUTTON -->
+     <div class="lesson-footer">
+  <button class="back-btn" onclick="showSection('courses')">
+    <i class="fas fa-arrow-left"></i> Back
+  </button>
+  <button class="check-btn" id="check-btn" onclick="checkAnswer()">
+    Check Answer
+  </button>
+  <button class="next-btn" id="next-btn" onclick="nextLesson()">
+    Next Lesson <i class="fas fa-arrow-right"></i>
+  </button>
+</div>
+
+      <!-- FEEDBACK -->
+      <div class="feedback-bar" id="feedback-bar">
+        <div class="feedback-content" id="feedback-content"></div>
+      </div>
+    </section>
+
+    <!-- ===== PROGRESS SECTION ===== -->
+    <section id="progress" class="section hidden">
+      <h2>📊 Your Progress</h2>
+      <div class="progress-overview">
+        <div class="big-stat">
+          <div class="circle-stat">
+            <span id="p-xp">0</span>
+            <small>XP</small>
+          </div>
+          <p>Total Experience</p>
+        </div>
+        <div class="big-stat">
+          <div class="circle-stat orange">
+            <span id="p-streak">0</span>
+            <small>days</small>
+          </div>
+          <p>Current Streak</p>
+        </div>
+        <div class="big-stat">
+          <div class="circle-stat green">
+            <span id="p-lessons">0</span>
+            <small>done</small>
+          </div>
+          <p>Lessons Completed</p>
+        </div>
+      </div>
+
+      <h3>Course Progress</h3>
+      <div id="course-progress-list"></div>
+
+      <!-- BADGES -->
+      <h3>🏅 Badges</h3>
+      <div class="badges-grid" id="badges-grid"></div>
+    </section>
+
+    <!-- ===== PROFILE SECTION ===== -->
+    <section id="profile" class="section hidden">
+      <div class="profile-card">
+        <div class="avatar" id="avatar">👨‍💻</div>
+        <h2 id="profile-name">Coder</h2>
+        <p>Level <span id="profile-level">1</span> Developer</p>
+      </div>
+      <div class="profile-options">
+        <div class="option-row">
+          <label>Your Name</label>
+          <input type="text" id="name-input" placeholder="Enter your name"
+            onchange="updateName(this.value)"/>
+        </div>
+        <div class="option-row">
+          <label>Choose Avatar</label>
+          <div class="avatar-choices">
+            <span onclick="setAvatar('👨‍💻')">👨‍💻</span>
+            <span onclick="setAvatar('👩‍💻')">👩‍💻</span>
+            <span onclick="setAvatar('🧑‍💻')">🧑‍💻</span>
+            <span onclick="setAvatar('🦸')">🦸</span>
+            <span onclick="setAvatar('🐱')">🐱</span>
+            <span onclick="setAvatar('🤖')">🤖</span>
+          </div>
+        </div>
+        <div class="option-row">
+          <label>Daily Goal</label>
+          <select onchange="setDailyGoal(this.value)">
+            <option>Casual (5 min)</option>
+            <option selected>Regular (10 min)</option>
+            <option>Serious (15 min)</option>
+            <option>Intense (20 min)</option>
+          </select>
+        </div>
+        <button class="reset-btn" onclick="resetProgress()">
+          <i class="fas fa-redo"></i> Reset Progress
+        </button>
+      </div>
+    </section>
+
+  </div><!-- end app -->
+
+  <!-- CELEBRATION MODAL -->
+  <div class="modal hidden" id="celebration-modal">
+    <div class="modal-box">
+      <div class="modal-emoji" id="modal-emoji">🎉</div>
+      <h2 id="modal-title">Lesson Complete!</h2>
+      <p id="modal-msg">You earned 10 XP!</p>
+      <div class="modal-stats">
+        <span><i class="fas fa-star"></i> +<span id="modal-xp">10</span> XP</span>
+        <span><i class="fas fa-check"></i> <span id="modal-correct">0</span>/
+          <span id="modal-total">0</span> Correct</span>
+      </div>
+      <button onclick="closeCelebration()">Continue</button>
+    </div>
+  </div>
+<!-- ===== TURBO C TERMINAL ===== -->
+<section id="turbo-c" class="section hidden">
+  <div class="terminal-container">
+    <div class="terminal-menu">
+      File | Edit | Compile | Run | Help
+    </div>
+    <textarea id="terminal-editor" class="terminal-editor"
+      placeholder="Write your C code here..."></textarea>
+    <button onclick="compileCode()">Compile & Run</button>
+    <div class="terminal-output" id="terminal-output">
+      <!-- Output will appear here -->
+    </div>
+  </div>
+</section>
+
+<script>
+async function compileCode() {
+  const code = document.getElementById("terminal-editor").value;
+
+  const res = await fetch("/run", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ code })
+  });
+
+  const data = await res.json();
+  document.getElementById("terminal-output").textContent =
+    data.output || data.error || "No response";
+}
+</script>
+
+
+
+  <script src="lessons.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
